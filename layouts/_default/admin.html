@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header"><h1 class="post-title">{{ .Title }}</h1></header>
+  <div class="post-content">
+    <p id="admin-status" role="status">加载中…</p>
+    <div id="admin-main" style="display:none">
+      <h3>数据概览</h3>
+      <div id="admin-stats" style="display:flex;gap:.6rem;flex-wrap:wrap"></div>
+      <h3>待审帖子</h3>
+      <div id="admin-pending"></div>
+      <h3>全部帖子</h3>
+      <div id="admin-posts"></div>
+      <h3>最近评论</h3>
+      <div id="admin-comments"></div>
+      <h3>注册用户</h3>
+      <div id="admin-users"></div>
+      <h3>快捷入口</h3>
+      <p>
+        <a href="https://github.com/lijianqiang666/lisirui-blog" target="_blank" rel="noopener">博客仓库（发文章）</a> ·
+        <a href="https://supabase.com/dashboard/project/gkqcfiijstohwdbonfhe" target="_blank" rel="noopener">Supabase 控制台</a> ·
+        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare 控制台</a>
+      </p>
+    </div>
+  </div>
+</article>
+<script src="/js/auth-config.js"></script>
+<script type="module" src="/js/admin.js"></script>
+{{ end }}
