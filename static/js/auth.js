@@ -89,6 +89,23 @@ if (!cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("__")) {
     renderUser();
   });
 
-  supabase.auth.onAuthStateChange(() => renderUser());
+  document.getElementById("auth-reset")?.addEventListener("click", async () => {
+    const email = document.getElementById("auth-email").value.trim();
+    if (!email) { setStatus("先填邮箱，再点忘记密码。", true); return; }
+    const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+    if (!captchaToken) { setStatus("请先完成人机验证。", true); return; }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/login/", captchaToken });
+    setStatus(error ? error.message : "重置邮件已发，请查收邮箱（含垃圾箱）。", !!error);
+  });
+  supabase.auth.onAuthStateChange(async (event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      const pw = prompt("设置新密码（至少 6 位）：");
+      if (pw && pw.length >= 6) {
+        const { error } = await supabase.auth.updateUser({ password: pw });
+        setStatus(error ? error.message : "密码设置成功，以后可用邮箱+密码登录。", !!error);
+      }
+    }
+    renderUser();
+  });
   renderUser();
 }
