@@ -39,7 +39,7 @@ menu:
       weight: 50
     - identifier: tools
       name: 小工具
-      url: https://moqingmo.pythonanywhere.com
+      url: /tools/
       weight: 55
     - identifier: login
       name: 登录
