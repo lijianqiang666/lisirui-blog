@@ -33,10 +33,14 @@ menu:
       name: 社区
       url: /community/
       weight: 45
+    - identifier: api
+      name: 公益API
+      url: /api/
+      weight: 50
     - identifier: login
       name: 登录
       url: /login/
-      weight: 50
+      weight: 60
 params:
   comments: true
   env: production

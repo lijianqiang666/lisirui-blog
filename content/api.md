@@ -1,0 +1,34 @@
+---
+title: "公益 API"
+date: 2026-12-31
+draft: false
+---
+
+免费、无需注册的公益 API，基于 Cloudflare Workers。单 IP 限流 60 次/分钟，超限返回 429。无 SLA，请勿恶意刷量。
+
+**基础地址**：`https://lisirui-api.moqingmo.workers.dev`
+
+统一响应格式：`{"code":0,"message":"ok","data":{...}}`，失败时 code 为错误码、data 为 null。
+
+## 接口清单
+
+| 接口 | 说明 | 示例 |
+|---|---|---|
+| `GET /v1/status` | 服务状态 | [/v1/status](https://lisirui-api.moqingmo.workers.dev/v1/status) |
+| `GET /v1/time` | 当前时间戳与北京时间 | [/v1/time](https://lisirui-api.moqingmo.workers.dev/v1/time) |
+| `GET /v1/time/convert?ts=` | 秒级时间戳转日期 | [/v1/time/convert?ts=1767225600](https://lisirui-api.moqingmo.workers.dev/v1/time/convert?ts=1767225600) |
+| `GET /v1/uuid?count=` | 生成 UUID（最多 10 个） | [/v1/uuid?count=3](https://lisirui-api.moqingmo.workers.dev/v1/uuid?count=3) |
+| `GET /v1/random?min=&max=&count=` | 范围随机整数（最多 100 个） | [/v1/random?min=1&max=100](https://lisirui-api.moqingmo.workers.dev/v1/random?min=1&max=100) |
+| `GET /v1/ip` | 你的 IP 与归属地 | [/v1/ip](https://lisirui-api.moqingmo.workers.dev/v1/ip) |
+| `GET /v1/blog/posts?limit=` | 社区已发布帖子（最多 20） | [/v1/blog/posts](https://lisirui-api.moqingmo.workers.dev/v1/blog/posts) |
+| `GET /v1/blog/stats` | 社区帖子/评论计数 | [/v1/blog/stats](https://lisirui-api.moqingmo.workers.dev/v1/blog/stats) |
+
+## 调用示例
+
+```js
+const res = await fetch("https://lisirui-api.moqingmo.workers.dev/v1/time");
+const { data } = await res.json();
+console.log(data.beijing);
+```
+
+支持跨域（CORS `*`），仅 GET。错误码：40001 参数错误、40401 接口不存在、40501 方法不支持、42901 触发限流、50201 上游异常。
