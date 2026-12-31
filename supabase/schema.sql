@@ -30,3 +30,7 @@ create policy "users can update own profile"
   on public.profiles for update
   using (auth.uid() = id)
   with check (auth.uid() = id and role = 'user');
+
+-- Data API 角色权限（RLS 策略之外的表级授权，缺了会 permission denied）
+grant select on public.profiles to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
