@@ -13,16 +13,18 @@ function btn(label, fn) {
   b.onclick = fn; return b;
 }
 function row(title, meta, ops) {
-  const div = document.createElement("div");
-  div.style.cssText = "padding:.7rem 0;border-bottom:1px solid var(--border)";
-  const t = document.createElement("div"); t.textContent = title; t.style.fontWeight = "600";
-  const m = document.createElement("div");
-  m.style.cssText = "font-size:.9em;opacity:.8;margin-top:.2rem;white-space:pre-wrap";
-  m.textContent = meta;
-  div.append(t, m);
-  if (ops) div.append(...ops);
+  const div = document.createElement("div"); div.className = "adm-row";
+  const left = document.createElement("div");
+  const t = document.createElement("div"); t.className = "t"; t.textContent = title;
+  const m = document.createElement("div"); m.className = "m"; m.textContent = meta;
+  left.append(t, m); div.append(left);
+  if (ops) { const r = document.createElement("div"); r.append(...ops); div.append(r); }
   return div;
 }
+document.querySelectorAll(".adm-tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".adm-tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".adm-panel").forEach(p => p.style.display = p.id === "tab-" + b.dataset.tab ? "" : "none");
+});
 async function review(id, action) {
   let note = null;
   if (action === "rejected") { note = prompt("驳回原因（可空）") || null; }
@@ -46,10 +48,9 @@ async function loadAll() {
   ];
   const se = document.getElementById("admin-stats"); se.replaceChildren();
   stats.forEach(([k, v]) => {
-    const d = document.createElement("div");
-    d.style.cssText = "border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;text-align:center";
-    const n = document.createElement("div"); n.textContent = v; n.style.cssText = "font-size:1.4em;font-weight:700";
-    const l = document.createElement("div"); l.textContent = k; l.style.cssText = "font-size:.85em;opacity:.8";
+    const d = document.createElement("div"); d.className = "adm-stat";
+    const n = document.createElement("b"); n.textContent = v;
+    const l = document.createElement("span"); l.textContent = k;
     d.append(n, l); se.append(d);
   });
   const who = (p) => p.profiles?.username || p.profiles?.display_name || "访客";
@@ -74,13 +75,16 @@ async function loadAll() {
     })] : [];
     ce.append(row(c.content.slice(0, 120), who(c) + " · " + c.post_slug + " · " + c.status + " · " + fmt(c.created_at), ops));
   });
-  const ve = document.getElementById("admin-visits"); ve.replaceChildren();
   const V = views.data || [];
-  if (!V.length) ve.textContent = "暂无访问记录。";
+  const re = document.getElementById("admin-rank"); re.replaceChildren();
+  const ve = document.getElementById("admin-visits"); ve.replaceChildren();
+  if (!V.length) { re.textContent = "暂无访问记录。"; }
   const byPath = {}; V.forEach(v => byPath[v.path] = (byPath[v.path] || 0) + 1);
-  Object.entries(byPath).sort((a, b) => b[1] - a[1]).slice(0, 10)
-    .forEach(([p, n]) => ve.append(row(p, "访问 " + n + " 次")));
-  V.slice(0, 30).forEach(v => ve.append(row(v.ip || "未知IP", v.path + " · " + fmt(v.created_at) + (v.referrer ? " · 来源 " + v.referrer : ""))));
+  Object.entries(byPath).sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([p, n]) => {
+    const r = row(p, ""); const c = document.createElement("div"); c.className = "n"; c.textContent = n + " 次";
+    r.append(c); re.append(r);
+  });
+  V.slice(0, 30).forEach(v => ve.append(row(v.ip || "未知IP", v.path + " · " + fmt(v.created_at))));
   const ue = document.getElementById("admin-users"); ue.replaceChildren();
   U.forEach(u => ue.append(row((u.username || u.display_name || "用户") + (u.role === "admin" ? "（站长）" : ""),
     (u.display_name || "") + " · 注册于 " + fmt(u.created_at))));

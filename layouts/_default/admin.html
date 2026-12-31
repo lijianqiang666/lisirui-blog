@@ -4,27 +4,49 @@
   <div class="post-content">
     <p id="admin-status" role="status">加载中…</p>
     <div id="admin-main" style="display:none">
-      <h3>数据概览</h3>
-      <div id="admin-stats" style="display:flex;gap:.6rem;flex-wrap:wrap"></div>
-      <h3>待审帖子</h3>
-      <div id="admin-pending"></div>
-      <h3>全部帖子</h3>
-      <div id="admin-posts"></div>
-      <h3>最近评论</h3>
-      <div id="admin-comments"></div>
-      <h3>注册用户</h3>
-      <div id="admin-users"></div>
-      <h3>访问统计（IP）</h3>
-      <div id="admin-visits">加载中…</div>
-      <h3>快捷入口</h3>
-      <p>
-        <a href="https://github.com/lijianqiang666/lisirui-blog" target="_blank" rel="noopener">博客仓库（发文章）</a> ·
-        <a href="https://supabase.com/dashboard/project/gkqcfiijstohwdbonfhe" target="_blank" rel="noopener">Supabase 控制台</a> ·
-        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare 控制台</a>
+      <div id="admin-stats" class="adm-stats"></div>
+      <nav class="adm-tabs">
+        <button data-tab="visits" class="on">访问统计</button>
+        <button data-tab="posts">帖子</button>
+        <button data-tab="comments">评论</button>
+        <button data-tab="users">用户</button>
+      </nav>
+      <section id="tab-visits" class="adm-panel">
+        <h3>页面排行</h3><div id="admin-rank"></div>
+        <h3>最近访问</h3><div id="admin-visits"></div>
+      </section>
+      <section id="tab-posts" class="adm-panel" style="display:none">
+        <h3>待审帖子</h3><div id="admin-pending"></div>
+        <h3>全部帖子</h3><div id="admin-posts"></div>
+      </section>
+      <section id="tab-comments" class="adm-panel" style="display:none">
+        <h3>最近评论</h3><div id="admin-comments"></div>
+      </section>
+      <section id="tab-users" class="adm-panel" style="display:none">
+        <h3>注册用户</h3><div id="admin-users"></div>
+      </section>
+      <p class="adm-links">
+        <a href="https://github.com/lijianqiang666/lisirui-blog" target="_blank" rel="noopener">博客仓库</a> ·
+        <a href="https://supabase.com/dashboard/project/gkqcfiijstohwdbonfhe" target="_blank" rel="noopener">Supabase</a> ·
+        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>
       </p>
     </div>
   </div>
 </article>
+<style>
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.6rem;margin:1rem 0}
+.adm-stat{border:1px solid var(--border);border-radius:12px;padding:.8rem;text-align:center;background:var(--entry)}
+.adm-stat b{display:block;font-size:1.5em}
+.adm-stat span{font-size:.85em;opacity:.75}
+.adm-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.adm-tabs button{padding:.4rem 1rem;border:1px solid var(--border);border-radius:999px;background:var(--entry);color:var(--primary);cursor:pointer}
+.adm-tabs button.on{background:var(--primary);color:var(--theme)}
+.adm-row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border);align-items:center}
+.adm-row .t{font-weight:600;word-break:break-all}
+.adm-row .m{font-size:.85em;opacity:.75;white-space:pre-wrap;word-break:break-all}
+.adm-row .n{font-weight:700;white-space:nowrap}
+.adm-links{margin-top:1.2rem;font-size:.9em;opacity:.85}
+</style>
 <script src="/js/auth-config.js"></script>
 <script type="module" src="/js/admin.js"></script>
 {{ end }}
