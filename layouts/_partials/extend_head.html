@@ -1,0 +1,15 @@
+{{- /* SEO: structured data + canonical */ -}}
+<link rel="canonical" href="{{ .Permalink }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ if .IsPage }}"BlogPosting"{{ else }}"WebSite"{{ end }},
+  "name": "{{ .Title }}",
+  "headline": "{{ .Title }}",
+  "description": "{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}",
+  "url": "{{ .Permalink }}",
+  "inLanguage": "zh-CN",
+  "author": { "@type": "Person", "name": "李坚强" }{{ if .IsPage }},
+  "datePublished": "{{ .Date.Format "2006-01-02" }}"{{ end }}
+}
+</script>
