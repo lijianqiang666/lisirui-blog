@@ -1,0 +1,4 @@
+name = "lisirui-api"
+main = "api-worker.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
