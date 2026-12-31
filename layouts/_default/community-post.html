@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header"><h1 class="post-title" id="cp-title">加载中…</h1>
+  <p id="cp-meta" style="opacity:.8"></p></header>
+  <div class="post-content">
+    <div id="cp-content" style="white-space:pre-wrap"></div>
+    <p><a href="/community/">← 返回社区帖子</a></p>
+    <section id="blog-interact" data-slug="" style="margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1.5rem;display:none">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <button id="like-btn" type="button" style="padding:.45rem 1rem;border:1px solid var(--border);border-radius:999px;background:var(--entry);color:var(--primary);cursor:pointer">🤍 点赞 <span id="like-count">·</span></button>
+        <span id="interact-status" style="font-size:.9em;opacity:.8"></span>
+      </div>
+      <h3 style="margin:1.8rem 0 1rem">评论</h3>
+      <div id="comment-list"><p style="opacity:.7">加载中…</p></div>
+      <div id="comment-box" style="margin-top:1.2rem;display:none">
+        <textarea id="comment-input" rows="3" maxlength="1000" placeholder="写下你的评论（最多 1000 字，纯文本）" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--entry);color:var(--primary)"></textarea>
+        <button id="comment-submit" type="button" style="margin-top:.5rem;padding:.45rem 1.2rem;border:0;border-radius:8px;background:var(--primary);color:var(--theme);cursor:pointer">发表评论</button>
+      </div>
+      <p id="comment-login-tip" style="margin-top:1.2rem;display:none"><a href="/login/">登录</a>后可以评论和点赞。</p>
+    </section>
+  </div>
+</article>
+<script src="/js/auth-config.js"></script>
+<script type="module" src="/js/community-post.js"></script>
+{{ end }}

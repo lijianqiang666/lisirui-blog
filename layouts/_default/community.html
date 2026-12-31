@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header"><h1 class="post-title">{{ .Title }}</h1></header>
+  <div class="post-content">
+    <p>注册用户投稿区，帖子经站长审核后公开。</p>
+    <p id="community-status" role="status"></p>
+    <div id="new-post-box" style="display:none;border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0">
+      <h3 style="margin-top:0">发帖</h3>
+      <input id="post-title" maxlength="100" placeholder="标题（2-100 字）" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--entry);color:var(--primary)">
+      <textarea id="post-content" rows="6" maxlength="10000" placeholder="正文（10-10000 字，纯文本，审核通过后公开）" style="width:100%;margin-top:.6rem;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--entry);color:var(--primary)"></textarea>
+      <button id="post-submit" type="button" style="margin-top:.6rem;padding:.45rem 1.2rem;border:0;border-radius:8px;background:var(--primary);color:var(--theme);cursor:pointer">提交审核</button>
+    </div>
+    <p id="community-login-tip" style="display:none"><a href="/login/">登录</a>后可以发帖。</p>
+    <div id="admin-box" style="display:none">
+      <h3>站长审核（待审）</h3>
+      <div id="pending-list"></div>
+    </div>
+    <div id="mine-box" style="display:none">
+      <h3>我的帖子</h3>
+      <div id="mine-list"></div>
+    </div>
+    <h3>已发布帖子</h3>
+    <div id="post-list"><p style="opacity:.7">加载中…</p></div>
+  </div>
+</article>
+<script src="/js/auth-config.js"></script>
+<script type="module" src="/js/community.js"></script>
+{{ end }}

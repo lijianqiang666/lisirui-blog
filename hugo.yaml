@@ -29,6 +29,10 @@ menu:
       name: 关于我
       url: /about/
       weight: 40
+    - identifier: community
+      name: 社区
+      url: /community/
+      weight: 45
     - identifier: login
       name: 登录
       url: /login/
