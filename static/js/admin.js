@@ -31,16 +31,18 @@ async function review(id, action) {
   if (!error) loadAll();
 }
 async function loadAll() {
-  const [posts, comments, users, likes] = await Promise.all([
+  const [posts, comments, users, likes, views] = await Promise.all([
     supabase.from("user_posts").select("id,title,content,status,review_note,created_at,profiles!user_posts_author_id_fkey(username,display_name)").order("created_at", { ascending: false }).limit(100),
     supabase.from("comments").select("id,post_slug,content,status,created_at,profiles!comments_user_id_fkey(username,display_name)").order("created_at", { ascending: false }).limit(50),
     supabase.from("profiles").select("username,display_name,role,created_at").order("created_at", { ascending: false }).limit(100),
     supabase.from("post_likes").select("post_slug"),
+    supabase.from("page_views").select("path,ip,ua,referrer,created_at").order("created_at", { ascending: false }).limit(200),
   ]);
   const P = posts.data || [], C = comments.data || [], U = users.data || [];
   const stats = [
     ["注册用户", U.length], ["帖子", P.length], ["待审", P.filter(p => p.status === "pending").length],
     ["评论", C.filter(c => c.status === "published").length], ["点赞", (likes.data || []).length],
+    ["总访问", (views.data || []).length], ["独立IP", new Set((views.data || []).map(v => v.ip).filter(Boolean)).size],
   ];
   const se = document.getElementById("admin-stats"); se.replaceChildren();
   stats.forEach(([k, v]) => {
@@ -72,6 +74,13 @@ async function loadAll() {
     })] : [];
     ce.append(row(c.content.slice(0, 120), who(c) + " · " + c.post_slug + " · " + c.status + " · " + fmt(c.created_at), ops));
   });
+  const ve = document.getElementById("admin-visits"); ve.replaceChildren();
+  const V = views.data || [];
+  if (!V.length) ve.textContent = "暂无访问记录。";
+  const byPath = {}; V.forEach(v => byPath[v.path] = (byPath[v.path] || 0) + 1);
+  Object.entries(byPath).sort((a, b) => b[1] - a[1]).slice(0, 10)
+    .forEach(([p, n]) => ve.append(row(p, "访问 " + n + " 次")));
+  V.slice(0, 30).forEach(v => ve.append(row(v.ip || "未知IP", v.path + " · " + fmt(v.created_at) + (v.referrer ? " · 来源 " + v.referrer : ""))));
   const ue = document.getElementById("admin-users"); ue.replaceChildren();
   U.forEach(u => ue.append(row((u.username || u.display_name || "用户") + (u.role === "admin" ? "（站长）" : ""),
     (u.display_name || "") + " · 注册于 " + fmt(u.created_at))));
