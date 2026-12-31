@@ -1,0 +1,92 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const cfg = window.BLOG_AUTH_CONFIG || {};
+const statusEl = document.getElementById("auth-status");
+const formEl = document.getElementById("auth-form");
+const userEl = document.getElementById("auth-user");
+const githubBtn = document.getElementById("auth-github");
+const signOutBtn = document.getElementById("auth-signout");
+const toggleBtn = document.getElementById("auth-toggle");
+const submitBtn = document.getElementById("auth-submit");
+let mode = "signin"; // signin | signup
+
+function setStatus(msg, isError) {
+  statusEl.textContent = msg || "";
+  statusEl.style.color = isError ? "#d33" : "inherit";
+}
+
+if (!cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("__")) {
+  setStatus("登录功能正在配置中，稍后再来。", true);
+  formEl.style.display = "none";
+  githubBtn.disabled = true;
+} else {
+  const supabase = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+  async function renderUser() {
+    const { data } = await supabase.auth.getUser();
+    const user = data?.user;
+    if (user) {
+      formEl.style.display = "none";
+      githubBtn.style.display = "none";
+      toggleBtn.style.display = "none";
+      userEl.style.display = "block";
+      const name = user.user_metadata?.user_name || user.user_metadata?.name || user.email || user.id;
+      document.getElementById("auth-user-name").textContent = name;
+      // 同步一份公开资料到 profiles 表（RLS 只允许写自己那行）
+      await supabase.from("profiles").upsert({
+        id: user.id,
+        username: user.user_metadata?.user_name || null,
+        display_name: user.user_metadata?.name || null,
+        avatar_url: user.user_metadata?.avatar_url || null
+      });
+    } else {
+      formEl.style.display = "block";
+      githubBtn.style.display = "block";
+      toggleBtn.style.display = "inline";
+      userEl.style.display = "none";
+    }
+  }
+
+  githubBtn.addEventListener("click", async () => {
+    setStatus("正在跳转 GitHub 登录…");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "github",
+      options: { redirectTo: window.location.origin + "/login/" }
+    });
+    if (error) setStatus("GitHub 登录失败：" + error.message, true);
+  });
+
+  toggleBtn.addEventListener("click", () => {
+    mode = mode === "signin" ? "signup" : "signin";
+    submitBtn.textContent = mode === "signin" ? "登录" : "注册";
+    toggleBtn.textContent = mode === "signin" ? "没有账号？去注册" : "已有账号？去登录";
+    setStatus("");
+  });
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+    setStatus(mode === "signin" ? "登录中…" : "注册中…");
+    const fn = mode === "signin"
+      ? supabase.auth.signInWithPassword({ email, password })
+      : supabase.auth.signUp({ email, password });
+    const { data, error } = await fn;
+    if (error) { setStatus(error.message, true); return; }
+    if (mode === "signup" && !data.session) {
+      setStatus("注册成功，请到邮箱点击验证链接后再登录。");
+      return;
+    }
+    setStatus("成功，欢迎！");
+    renderUser();
+  });
+
+  signOutBtn.addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    setStatus("已退出登录。");
+    renderUser();
+  });
+
+  supabase.auth.onAuthStateChange(() => renderUser());
+  renderUser();
+}

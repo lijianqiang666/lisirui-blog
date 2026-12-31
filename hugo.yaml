@@ -1,0 +1,69 @@
+baseURL: https://lisirui.pages.dev/
+locale: zh-CN
+title: 坚强的博客
+theme: PaperMod
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+pagination:
+  pagerSize: 10
+taxonomies:
+  category: categories
+  tag: tags
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 10
+    - identifier: posts
+      name: 技术文章
+      url: /posts/
+      weight: 20
+    - identifier: projects
+      name: 项目实践
+      url: /projects/
+      weight: 30
+    - identifier: about
+      name: 关于我
+      url: /about/
+      weight: 40
+    - identifier: login
+      name: 登录
+      url: /login/
+      weight: 50
+params:
+  env: production
+  description: 记录上位机、MES、C# 与机器视觉项目中的学习与思考
+  keywords: [上位机, MES, C#, 机器视觉, HALCON, WinForms]
+  author: lisirui
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  homeInfoParams:
+    Title: "你好，我是 lisirui 👋"
+    Content: |
+      重庆城市科技学院计算机科学与技术专业 2027 届，专业前 20%。
+      方向是上位机 / MES / C#，关注机器视觉与工业自动化。
+      这里记录我的项目实践、技术学习和阶段性总结，欢迎交流与指正。
+  socialIcons:
+    - name: github
+      url: "https://github.com/lijianqiang666"
+  assets:
+    disableHLJS: true
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+outputs:
+  home: [HTML, RSS, JSON]

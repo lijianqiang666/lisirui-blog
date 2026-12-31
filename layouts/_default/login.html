@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+  <div class="post-content">
+    <p>登录后后续可以评论、点赞和发帖。推荐用 GitHub 一键登录；也可以用邮箱注册。</p>
+    <div id="auth-user" style="display:none">
+      <p>已登录：<strong id="auth-user-name"></strong></p>
+      <button id="auth-signout" type="button">退出登录</button>
+    </div>
+    <button id="auth-github" type="button" style="display:block;margin:1em 0;padding:.6em 1.2em;cursor:pointer">
+      使用 GitHub 登录
+    </button>
+    <form id="auth-form">
+      <p><label>邮箱<br><input id="auth-email" type="email" required autocomplete="email" style="width:100%;padding:.5em"></label></p>
+      <p><label>密码<br><input id="auth-password" type="password" required minlength="6" autocomplete="current-password" style="width:100%;padding:.5em"></label></p>
+      <p>
+        <button id="auth-submit" type="submit" style="padding:.6em 1.2em;cursor:pointer">登录</button>
+        <button id="auth-toggle" type="button" style="margin-left:1em;cursor:pointer;background:none;border:none;text-decoration:underline">没有账号？去注册</button>
+      </p>
+    </form>
+    <p id="auth-status" role="status"></p>
+  </div>
+</article>
+<script src="/js/auth-config.js"></script>
+<script type="module" src="/js/auth.js"></script>
+{{ end }}
