@@ -1,0 +1,39 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-header"><h1 class="post-title">工具与 API</h1></header>
+  <div class="post-content">
+    <div class="tool-grid">
+      <a class="tool-card" href="https://moqingmo.pythonanywhere.com" target="_blank" rel="noopener">
+        <div class="tool-icon">🧰</div>
+        <h2>小工具站</h2>
+        <p>20 个免费在线工具：JSON 格式化、二维码、正则测试、图片压缩……打开就能用，带搜索，数据本地处理。</p>
+        <span class="tool-go">打开小工具 →</span>
+      </a>
+      <a class="tool-card" href="/api/">
+        <div class="tool-icon">🔌</div>
+        <h2>公益 API</h2>
+        <p>18 个免费接口：时间、UUID、哈希、随机密码、一言……免注册，支持 CORS，程序直接调用。</p>
+        <span class="tool-go">查看 API 文档 →</span>
+      </a>
+    </div>
+    <p class="tool-note">热门工具直达：
+      <a href="https://moqingmo.pythonanywhere.com/t/json-format">JSON 格式化</a> ·
+      <a href="https://moqingmo.pythonanywhere.com/t/qrcode">二维码生成</a> ·
+      <a href="https://moqingmo.pythonanywhere.com/t/timestamp">时间戳转换</a> ·
+      <a href="https://moqingmo.pythonanywhere.com/t/regex-tester">正则测试</a> ·
+      <a href="https://moqingmo.pythonanywhere.com/t/image-compress">图片压缩</a>
+    </p>
+  </div>
+</article>
+<style>
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.tool-card{display:block;border:1px solid var(--border);border-radius:16px;padding:1.6rem;background:var(--entry);color:var(--primary);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.tool-icon{font-size:2.4rem;line-height:1}
+.tool-card h2{margin:.6rem 0 .4rem;font-size:1.3rem}
+.tool-card p{opacity:.75;margin:0 0 1rem;line-height:1.6}
+.tool-go{font-weight:700}
+.tool-note{opacity:.85;font-size:.95em}
+@media(max-width:640px){.tool-grid{grid-template-columns:1fr}}
+</style>
+{{ end }}

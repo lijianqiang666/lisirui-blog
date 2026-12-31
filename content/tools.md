@@ -5,6 +5,7 @@ draft: false
 tags: ["在线工具","免费工具"]
 description: "20 个免费在线小工具：JSON 格式化、时间戳转换、二维码生成、正则测试、Cron 解析、图片压缩等，免注册，支持搜索"
 ShowToc: false
+layout: "tools"
 ---
 
 20 个免费小工具，每个都有独立页面，点开就能用，数据只在你的浏览器里处理。
