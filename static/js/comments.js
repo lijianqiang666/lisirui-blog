@@ -70,7 +70,7 @@ if (root && cfg.supabaseAnonKey && !cfg.supabaseAnonKey.startsWith("__")) {
 
   async function loadComments() {
     const { data, error } = await supabase.from("comments")
-      .select("id,content,created_at,user_id,profiles(username,display_name)")
+      .select("id,content,created_at,user_id,profiles!comments_user_id_fkey(username,display_name)")
       .eq("post_slug", slug).eq("status", "published")
       .order("created_at", { ascending: true }).limit(200);
     listEl.replaceChildren();
