@@ -34,6 +34,7 @@ menu:
       url: /login/
       weight: 50
 params:
+  comments: true
   env: production
   description: 记录上位机、MES、C# 与机器视觉项目中的学习与思考
   keywords: [上位机, MES, C#, 机器视觉, HALCON, WinForms]
