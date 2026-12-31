@@ -18,29 +18,21 @@ menu:
       url: /
       weight: 10
     - identifier: posts
-      name: 技术文章
+      name: 文章
       url: /posts/
       weight: 20
-    - identifier: projects
-      name: 项目实践
-      url: /projects/
-      weight: 30
-    - identifier: about
-      name: 关于我
-      url: /about/
-      weight: 40
     - identifier: community
       name: 社区
       url: /community/
-      weight: 45
-    - identifier: api
-      name: 公益API
-      url: /api/
-      weight: 50
+      weight: 30
     - identifier: tools
-      name: 小工具
+      name: 工具
       url: /tools/
-      weight: 55
+      weight: 40
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 50
     - identifier: login
       name: 登录
       url: /login/
@@ -48,8 +40,8 @@ menu:
 params:
   comments: true
   env: production
-  description: 记录上位机、MES、C# 与机器视觉项目中的学习与思考
-  keywords: [上位机, MES, C#, 机器视觉, HALCON, WinForms]
+  description: 分享兴趣项目、学习笔记和免费小工具
+  keywords: [博客, 兴趣项目, 学习笔记, 小工具, 公益API]
   author: 李坚强
   DateFormat: "2006-01-02"
   defaultTheme: auto

@@ -1,0 +1,16 @@
+/* 导航适配：桌面单行，手机横向滚动不折行 */
+.nav { flex-wrap: nowrap; }
+#menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#menu::-webkit-scrollbar { display: none; }
+#menu li { flex: 0 0 auto; }
+#menu a { font-size: 15px; padding: 0 2px; }
+.logo a { font-size: 22px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .nav { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 10px; padding-bottom: 6px; }
+  #menu { width: 100%; gap: 18px; padding-bottom: 4px; }
+  #menu a { font-size: 15px; }
+  .logo a { font-size: 20px; }
+  .main { padding: 16px; }
+  .post-title { font-size: 28px; }
+  table { display: block; overflow-x: auto; }
+}
