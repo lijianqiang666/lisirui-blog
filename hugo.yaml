@@ -46,7 +46,7 @@ params:
   env: production
   description: 记录上位机、MES、C# 与机器视觉项目中的学习与思考
   keywords: [上位机, MES, C#, 机器视觉, HALCON, WinForms]
-  author: lisirui
+  author: 李坚强
   DateFormat: "2006-01-02"
   defaultTheme: auto
   disableThemeToggle: false
@@ -58,7 +58,7 @@ params:
   ShowToc: true
   TocOpen: false
   homeInfoParams:
-    Title: "你好，我是 lisirui 👋"
+    Title: "你好，我是李坚强 👋"
     Content: |
       这里分享我的兴趣项目、学习笔记和一些好玩的小工具。
       偶尔写写代码，偶尔记录生活，欢迎来逛逛、留言交流。
