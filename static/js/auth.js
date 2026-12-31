@@ -68,9 +68,11 @@ if (!cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("__")) {
     const email = document.getElementById("auth-email").value.trim();
     const password = document.getElementById("auth-password").value;
     setStatus(mode === "signin" ? "登录中…" : "注册中…");
+    const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+    if (!captchaToken) { setStatus("请先完成人机验证。", true); return; }
     const fn = mode === "signin"
-      ? supabase.auth.signInWithPassword({ email, password })
-      : supabase.auth.signUp({ email, password });
+      ? supabase.auth.signInWithPassword({ email, password, options: { captchaToken } })
+      : supabase.auth.signUp({ email, password, options: { captchaToken } });
     const { data, error } = await fn;
     if (error) { setStatus(error.message, true); return; }
     if (mode === "signup" && !data.session) {
