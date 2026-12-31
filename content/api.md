@@ -2,6 +2,8 @@
 title: "公益 API"
 date: 2026-12-31
 draft: false
+tags: ["公益API","免费API","Cloudflare Workers"]
+description: "免费公益 API，无需注册：时间戳、UUID、哈希、Base64、随机密码、骰子、一言等 18 个接口，支持 CORS"
 ---
 
 免费、无需注册的公益 API，基于 Cloudflare Workers。单 IP 限流 60 次/分钟，超限返回 429。无 SLA，请勿恶意刷量。

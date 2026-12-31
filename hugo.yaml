@@ -40,8 +40,8 @@ menu:
 params:
   comments: true
   env: production
-  description: 分享兴趣项目、学习笔记和免费小工具
-  keywords: [博客, 兴趣项目, 学习笔记, 小工具, 公益API]
+  description: 坚强的博客，分享兴趣项目、学习笔记、免费在线小工具和公益 API，支持注册登录、评论点赞和社区发帖
+  keywords: [个人博客, 兴趣项目, 学习笔记, 免费小工具, 公益API, 免费API, 在线工具, JSON格式化, 时间戳转换, 二维码生成, Cloudflare, Hugo]
   author: 李坚强
   DateFormat: "2006-01-02"
   defaultTheme: auto

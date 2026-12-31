@@ -2,6 +2,7 @@
 title: "你好，欢迎来到我的博客"
 date: 2026-12-31
 draft: false
+description: "为什么建立这个博客，以及这里会分享什么：兴趣项目、学习笔记、免费小工具和公益 API"
 tags: ["随笔"]
 categories: ["学习记录"]
 summary: "为什么建这个博客，以及这里会分享什么"

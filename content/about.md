@@ -2,6 +2,7 @@
 title: "关于我"
 date: 2026-12-31
 draft: false
+description: "关于坚强的博客与站长李坚强：兴趣项目、学习笔记、免费工具与公益 API"
 ShowToc: false
 ---
 
