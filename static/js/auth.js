@@ -60,6 +60,7 @@ if (!cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("__")) {
     mode = mode === "signin" ? "signup" : "signin";
     submitBtn.textContent = mode === "signin" ? "登录" : "注册";
     toggleBtn.textContent = mode === "signin" ? "没有账号？去注册" : "已有账号？去登录";
+    const resetBtn = document.getElementById("auth-reset"); if (resetBtn) resetBtn.style.display = mode === "signin" ? "inline" : "none";
     setStatus("");
   });
 
