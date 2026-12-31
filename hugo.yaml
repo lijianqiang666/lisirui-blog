@@ -37,6 +37,10 @@ menu:
       name: 公益API
       url: /api/
       weight: 50
+    - identifier: tools
+      name: 小工具
+      url: https://moqingmo.pythonanywhere.com
+      weight: 55
     - identifier: login
       name: 登录
       url: /login/
