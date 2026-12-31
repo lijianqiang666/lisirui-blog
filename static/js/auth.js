@@ -97,6 +97,7 @@ if (!cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("__")) {
     if (!captchaToken) { setStatus("请先完成人机验证。", true); return; }
     const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/login/", captchaToken });
     setStatus(error ? error.message : "重置邮件已发，请查收邮箱（含垃圾箱）。", !!error);
+    if (window.turnstile) turnstile.reset();
   });
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "PASSWORD_RECOVERY") {
