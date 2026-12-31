@@ -23,6 +23,17 @@ draft: false
 | `GET /v1/blog/posts?limit=` | 社区已发布帖子（最多 20） | [/v1/blog/posts](https://lisirui-api.moqingmo.workers.dev/v1/blog/posts) |
 | `GET /v1/blog/stats` | 社区帖子/评论计数 | [/v1/blog/stats](https://lisirui-api.moqingmo.workers.dev/v1/blog/stats) |
 
+| `GET /v1/quote` | 随机一言 | [/v1/quote](https://lisirui-api.moqingmo.workers.dev/v1/quote) |
+| `GET /v1/hash?text=&algo=` | 哈希（sha1/256/384/512） | [/v1/hash?text=hello](https://lisirui-api.moqingmo.workers.dev/v1/hash?text=hello) |
+| `GET /v1/base64?text=&mode=` | Base64 编解码 | [/v1/base64?text=hello](https://lisirui-api.moqingmo.workers.dev/v1/base64?text=hello) |
+| `GET /v1/password?length=` | 随机强密码 | [/v1/password](https://lisirui-api.moqingmo.workers.dev/v1/password) |
+| `GET /v1/color` | 随机颜色 | [/v1/color](https://lisirui-api.moqingmo.workers.dev/v1/color) |
+| `GET /v1/dice?sides=&count=` | 掷骰子 | [/v1/dice](https://lisirui-api.moqingmo.workers.dev/v1/dice) |
+| `GET /v1/coin` | 抛硬币 | [/v1/coin](https://lisirui-api.moqingmo.workers.dev/v1/coin) |
+| `GET /v1/emoji` | 随机表情 | [/v1/emoji](https://lisirui-api.moqingmo.workers.dev/v1/emoji) |
+| `GET /v1/ua` | 你的 User-Agent | [/v1/ua](https://lisirui-api.moqingmo.workers.dev/v1/ua) |
+| `GET /v1/countdown?to=` | 日期倒计时（天） | [/v1/countdown?to=2027-01-01](https://lisirui-api.moqingmo.workers.dev/v1/countdown?to=2027-01-01) |
+
 ## 调用示例
 
 ```js
