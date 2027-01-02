@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "/js/supabase-client.js";
 const cfg = window.BLOG_AUTH_CONFIG || {};
 const supabase = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 const id = new URLSearchParams(location.search).get("id");
